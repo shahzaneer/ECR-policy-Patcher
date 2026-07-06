@@ -1,0 +1,266 @@
+{
+  "/EcrLifecycleStack": [
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "Kernel._Kernel_create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:61273)",
+        "Kernel.create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:52004)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)",
+        "Immediate._onImmediate (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211921)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "memorySize": "*",
+        "timeout": "*",
+        "code": "*",
+        "handler": "*",
+        "runtime": "*"
+      }
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleDailyRule": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "schedule": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addEventPattern": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addTarget": [
+          {}
+        ]
+      }
+    }
+  ],
+  "/EcrLifecycleStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...App.synth in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)"
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...App.synth in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)"
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/ServiceRole": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "assumedBy": {
+          "principalAccount": "*",
+          "assumeRoleAction": "*"
+        },
+        "managedPolicies": [
+          {
+            "managedPolicyArn": "*"
+          }
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachInlinePolicy": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcrLifecycleFunction9AD64223"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "Kernel._Kernel_create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:61273)",
+        "Kernel.create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:52004)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)",
+        "Immediate._onImmediate (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211921)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/inlinePolicyAddedToExecutionRole-0": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": {
+        "statements": "*"
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "addStatements": [
+          {}
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    },
+    {
+      "type": "aws:cdk:analytics:method",
+      "data": {
+        "attachToRole": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleDailyRule/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcrLifecycleDailyRule05870941"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Rule2 in aws-cdk-lib...",
+        "Kernel._Kernel_create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:61273)",
+        "Kernel.create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:52004)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)",
+        "Immediate._onImmediate (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211921)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleDailyRule/AllowEventRuleEcrLifecycleStackEcrLifecycleFunction67F73945": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcrLifecycleDailyRuleAllowEventRuleEcrLifecycleStackEcrLifecycleFunction67F73945B5B14F19"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.<anonymous> in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)",
+        "Kernel._Kernel_ensureSync (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:69889)",
+        "Kernel.invoke (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:54294)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)"
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...App.synth in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)",
+        "Kernel._Kernel_ensureSync (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:69889)",
+        "Kernel.invoke (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:54294)"
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/CDKMetadata/Condition": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadataAvailable"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...App.synth in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)",
+        "Kernel._Kernel_ensureSync (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:69889)",
+        "Kernel.invoke (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:54294)"
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcrLifecycleFunctionServiceRole55C106C2"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...new Function2 in aws-cdk-lib...",
+        "Kernel._Kernel_create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:61273)",
+        "Kernel.create (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:52004)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)",
+        "Immediate._onImmediate (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211921)",
+        "...node internals..."
+      ]
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/Code/AssetBucket": [
+    {
+      "type": "aws:cdk:analytics:construct",
+      "data": "*"
+    }
+  ],
+  "/EcrLifecycleStack/EcrLifecycleFunction/inlinePolicyAddedToExecutionRole-0/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "EcrLifecycleFunctioninlinePolicyAddedToExecutionRole06DFEDC7E"
+    },
+    {
+      "type": "aws:cdk:creationStack",
+      "data": [
+        "...WrappedClass.addToRolePolicy in aws-cdk-lib...",
+        "/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:543 (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:5434)",
+        "Kernel._Kernel_ensureSync (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:69889)",
+        "Kernel.invoke (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:54294)",
+        "KernelHost.processRequest (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:212822)",
+        "KernelHost.run (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211877)",
+        "Immediate._onImmediate (/private/var/folders/b7/jd6w_wpj5nbd5r3mlh3s6d6c0000gn/T/tmpfxuex8q0/lib/program.js:1:211921)"
+      ]
+    }
+  ]
+}
