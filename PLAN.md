@@ -31,7 +31,7 @@ EventBridge Rule (daily cron, midnight UTC)
 | **Lambda**         | Python 3.12, 128 MB memory, 30 s timeout                             |
 | **IAM Role**       | Scoped to `ecr:DescribeRepositories`, `ecr:GetLifecyclePolicy`, `ecr:PutLifecyclePolicy` on `*` |
 | **Policy storage** | Embedded in Lambda handler code                                       |
-| **IaC**            | AWS CDK (Python)                                                      |
+| **IaC**            | Terraform (HCL)                                                       |
 
 ### Lambda Flow (pseudocode)
 
@@ -78,27 +78,29 @@ ecr-lifecyclepolicy/
 ├── policy.json                    (kept — source of truth for policy)
 ├── lifecycle-applier.sh           (kept — manual backfill tool)
 ├── PLAN.md                        (this file)
-└── cdk/                           ← new
-    ├── cdk.json
-    ├── requirements.txt
-    ├── app.py                       (CDK app entry point)
-    ├── ecr_lifecycle_stack.py       (stack: Rule + Lambda + IAM)
+└── terraform/                     ← new
+    ├── .gitignore
+    ├── main.tf                      (entire stack: IAM, Lambda, EventBridge)
     └── lambda/
         └── index.py                 (Lambda handler)
 ```
 
 ---
 
-## CDK Stack Details
+## Terraform Stack Details
 
-### Stack: `EcrLifecycleStack`
+### Resources in `main.tf`
 
-| Construct           | Configuration                                                    |
-|----------------------|------------------------------------------------------------------|
-| `lambda.Function`   | `runtime: PYTHON_3_12`, `memorySize: 128`, `timeout: 30s`      |
-| `events.Rule`       | `schedule: cron({ minute: "0", hour: "0" })`                    |
-| `events_targets.LambdaFunction` | Links Rule → Lambda                               |
-| `iam.PolicyStatement` | `ecr:DescribeRepositories`, `ecr:GetLifecyclePolicy`, `ecr:PutLifecyclePolicy` on `*` |
+| Resource | Name | Details |
+|---|---|---|
+| `data.archive_file` | `lambda_zip` | Zips `lambda/index.py` at plan time |
+| `aws_iam_role` | `ecr-lifecycle-lambda-role` | Lambda assume role |
+| `aws_iam_role_policy_attachment` | `AWSLambdaBasicExecutionRole` | CloudWatch logs |
+| `aws_iam_role_policy` | `ecr-lifecycle-permissions` | ECR Describe/Get/Put lifecycle |
+| `aws_lambda_function` | `ecr-lifecycle-policy-applier` | Python 3.12, 128MB, 30s |
+| `aws_cloudwatch_event_rule` | `ecr-lifecycle-daily-trigger` | `cron(0 0 * * ? *)` |
+| `aws_cloudwatch_event_target` | Lambda target | Wires rule → Lambda |
+| `aws_lambda_permission` | `AllowEventBridgeInvoke` | Allow EventBridge to invoke |
 
 ---
 
@@ -133,25 +135,22 @@ Pricing as of July 2026, **us-east-2** region. Assumes ~50 ECR repositories.
 | **No CloudTrail dep**  | Simpler than event-driven approach; no CloudTrail config needed          |
 | **Idempotency**        | Safe to run multiple times; skips repos that already have a policy       |
 | **Existing repos**     | Handled automatically on first run; `lifecycle-applier.sh` also available |
-| **Policy updates**     | Edit `index.py` (embedded policy) and redeploy CDK stack                 |
+| **Policy updates**     | Edit `lambda/index.py` (embedded policy) and run `terraform apply`       |
 
 ---
 
 ## Implementation Steps
 
-1. **Bootstrap** CDK project (`cdk init app --language python` in `cdk/`)
-2. **Write** `cdk/lambda/index.py` — Lambda handler (paginated ECR scan + policy apply)
-3. **Write** `cdk/ecr_lifecycle_stack.py` — CDK stack (Lambda, EventBridge rule, IAM)
-4. **Write** `cdk/app.py` — CDK app entry
-5. **Bootstrap** CDK in the account/region if not already done
-6. **Deploy** via `cdk deploy`
-7. **Verify** — manually trigger the Lambda once, check CloudWatch Logs
+1. **Write** `terraform/main.tf` — All resources (IAM, Lambda, EventBridge)
+2. **Write** `terraform/lambda/index.py` — Lambda handler
+3. **Initialize** `cd terraform && terraform init`
+4. **Preview** changes with `terraform plan`
+5. **Deploy** with `terraform apply`
+6. **Verify** — manually invoke the Lambda via AWS console or CLI
 
 ---
 
 ## Prerequisites
 
-- AWS CDK CLI installed (`npm install -g aws-cdk`)
-- Python 3.12+ and pip
+- Terraform installed (`brew install terraform`)
 - AWS credentials configured for `us-east-2` (or target region)
-- CDK bootstrap completed in target account/region (`cdk bootstrap`)
