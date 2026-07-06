@@ -43,7 +43,7 @@ def handler(event, context):
                     print(f"APPLIED: {repo_name}")
                     applied_count += 1
                 except Exception as e:
-                    print(f"ERROR: {repo_name} — {str(e)}")
+                    print(f"ERROR: {repo_name} - {str(e)}")
                     error_count += 1
 
     print(
