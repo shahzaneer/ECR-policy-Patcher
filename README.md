@@ -1,4 +1,4 @@
-# ECR Lifecycle Policy Auto-Patcher — Implementation Plan
+# ECR Lifecycle Policy Auto-Patcher
 
 ## Overview
 
