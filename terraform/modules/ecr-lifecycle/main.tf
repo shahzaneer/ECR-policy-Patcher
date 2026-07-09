@@ -24,6 +24,8 @@ resource "aws_iam_role" "lambda_role" {
       Action    = "sts:AssumeRole"
     }]
   })
+
+  tags = var.tags
 }
 
 resource "aws_iam_role_policy_attachment" "lambda_basic_execution" {
@@ -51,14 +53,16 @@ resource "aws_iam_role_policy" "ecr_permissions" {
 
 resource "aws_lambda_function" "ecr_lifecycle" {
   filename      = data.archive_file.lambda_zip.output_path
-  function_name = "ecr-lifecycle-policy-applier"
+  function_name = var.function_name
   role          = aws_iam_role.lambda_role.arn
   handler       = "index.handler"
   runtime       = "python3.12"
-  timeout       = 30
-  memory_size   = 128
+  timeout       = var.lambda_timeout
+  memory_size   = var.lambda_memory
 
   source_code_hash = data.archive_file.lambda_zip.output_base64sha256
+
+  tags = var.tags
 
   depends_on = [
     aws_iam_role_policy_attachment.lambda_basic_execution,
@@ -68,7 +72,8 @@ resource "aws_lambda_function" "ecr_lifecycle" {
 
 resource "aws_cloudwatch_event_rule" "daily_trigger" {
   name                = "ecr-lifecycle-daily-trigger"
-  schedule_expression = "cron(0 0 * * ? *)"
+  schedule_expression = var.schedule_expression
+  tags                = var.tags
 }
 
 resource "aws_cloudwatch_event_target" "lambda_target" {
