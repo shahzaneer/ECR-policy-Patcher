@@ -67,7 +67,7 @@ zip -j lambda.zip lambda/index.py
 aws lambda create-function \
   --function-name EcrLifecycleFunction \
   --runtime python3.12 \
-  --role arn:aws:iam::123456789012:role/EcrLifecycleRole \
+  --role arn:aws:iam::<ACCOUNT_ID>:role/EcrLifecycleRole \
   --handler index.handler \
   --timeout 30 \
   --memory-size 128 \
@@ -81,7 +81,7 @@ aws events put-rule \
 # Step 8: Add Lambda as target
 aws events put-targets \
   --rule EcrLifecycleDailyRule \
-  --targets "Id=1,Arn=arn:aws:lambda:us-east-2:123456789012:function:EcrLifecycleFunction"
+  --targets "Id=1,Arn=arn:aws:lambda:us-east-2:<ACCOUNT_ID>:function:EcrLifecycleFunction"
 
 # Step 9: Allow EventBridge to invoke the Lambda
 aws lambda add-permission \
@@ -89,7 +89,7 @@ aws lambda add-permission \
   --statement-id EventBridgeInvoke \
   --action lambda:InvokeFunction \
   --principal events.amazonaws.com \
-  --source-arn arn:aws:events:us-east-2:123456789012:rule/EcrLifecycleDailyRule
+  --source-arn arn:aws:events:us-east-2:<ACCOUNT_ID>:rule/EcrLifecycleDailyRule
 ```
 
 **Problems:**
